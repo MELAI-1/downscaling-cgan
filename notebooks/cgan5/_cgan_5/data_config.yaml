@@ -1,0 +1,138 @@
+class_bin_boundaries: null
+constant_fields:
+- orography
+- lsm
+constants_image_shape: (384, 352, 2)
+data_paths: BLUE_PEBBLE
+downscaling_factor: 1
+fcst_data_source: ngcm
+input_channels: 11
+input_fields:
+- evaporation
+- precipitation_cumulative_mean
+- specific_cloud_ice_water_content_500
+- specific_cloud_ice_water_content_700
+- specific_cloud_ice_water_content_850
+- u_component_of_wind_500
+- u_component_of_wind_700
+- u_component_of_wind_850
+- v_component_of_wind_500
+- v_component_of_wind_700
+- v_component_of_wind_850
+input_image_height: 384
+input_image_shape: (384, 352, 11)
+input_image_width: 352
+input_normalisation_strategy:
+  2t:
+    negative_vals: false
+    normalisation: minmax
+  cape:
+    normalisation: log
+  cin:
+    normalisation: max
+  cp:
+    negative_vals: false
+    normalisation: log
+  pr:
+    negative_vals: false
+    normalisation: log
+  prc:
+    negative_vals: false
+    normalisation: log
+  prl:
+    negative_vals: false
+    normalisation: log
+  r:
+    normalisation: max
+  sp:
+    normalisation: minmax
+  t:
+    negative_vals: false
+    normalisation: minmax
+  tclw:
+    normalisation: log
+  tcwv:
+    normalisation: max
+  tisr:
+    normalisation: max
+  tp:
+    negative_vals: false
+    normalisation: log
+  tpq:
+    negative_vals: false
+    normalisation: log
+  u:
+    normalisation: max
+  v:
+    normalisation: max
+  w:
+    normalisation: max
+latitude_step_size: 0.125
+load_constants: true
+longitude_step_size: 0.123
+max_latitude: 29
+max_longitude: 60
+min_latitude: -18.14
+min_longitude: 16
+ngcm_input_normalisation_strategy:
+  evaporation:
+    normalisation: log
+  precipitation_cumulative_mean:
+    negative_vals: false
+    normalisation: log
+  specific_cloud_ice_water_content_500:
+    negative_vals: false
+    normalisation: log
+  specific_cloud_ice_water_content_700:
+    negative_vals: false
+    normalisation: log
+  specific_cloud_ice_water_content_850:
+    negative_vals: false
+    normalisation: log
+  u_component_of_wind_500:
+    normalisation: minmax
+  u_component_of_wind_700:
+    normalisation: minmax
+  u_component_of_wind_850:
+    normalisation: minmax
+  v_component_of_wind_500:
+    normalisation: minmax
+  v_component_of_wind_700:
+    normalisation: minmax
+  v_component_of_wind_850:
+    normalisation: minmax
+normalisation_year: 2018
+normalise_inputs: true
+num_classes: 4
+num_samples: 100
+obs_data_source: imerg
+output_image_shape: (384, 352, 1)
+output_normalisation: log
+paths:
+  BLUE_PEBBLE:
+    GENERAL:
+      CONSTANTS: /home/melvin_aims_ac_za/data/constants/
+      ERA5: /bp1/geog-tropical/data/ERA-5/day
+      IFS: /bp1/geog-tropical/users/uz22147/east_africa_data/IFS
+      IMERG: /home/melvin_aims_ac_za/data/IMERG
+      LAKES: /bp1/geog-tropical/users/uz22147/east_africa_data/constants/lake_mask.nc
+      LSM: /home/melvin_aims_ac_za/data/constants/lsm.nc
+      NGCM: /home/melvin_aims_ac_za/data/NGCM/
+      OROGRAPHY: /home/melvin_aims_ac_za/data/constants/elev.nc
+      SEA: /bp1/geog-tropical/users/uz22147/east_africa_data/constants/sea_mask.nc
+      STATS: /home/melvin_aims_ac_za/data/constants/neuralgcm_Horn_Africa_2018_stats.pkl
+    NGCM:
+      evaporation: /home/melvin_aims_ac_za/data/NGCM/evaporation
+      precipitation_cumulative_mean: /home/melvin_aims_ac_za/data/NGCM/precipitation_cumulative_mean
+      specific_cloud_ice_water_content_500: /home/melvin_aims_ac_za/data/NGCM/specific_cloud_ice_water_content_500
+      specific_cloud_ice_water_content_700: /home/melvin_aims_ac_za/data/NGCM/specific_cloud_ice_water_content_700
+      specific_cloud_ice_water_content_850: /home/melvin_aims_ac_za/data/NGCM/specific_cloud_ice_water_content_850
+      u_component_of_wind_500: /home/melvin_aims_ac_za/data/NGCM/u_component_of_wind_500
+      u_component_of_wind_700: /home/melvin_aims_ac_za/data/NGCM/u_component_of_wind_700
+      u_component_of_wind_850: /home/melvin_aims_ac_za/data/NGCM/u_component_of_wind_850
+      v_component_of_wind_500: /home/melvin_aims_ac_za/data/NGCM/v_component_of_wind_500
+      v_component_of_wind_700: /home/melvin_aims_ac_za/data/NGCM/v_component_of_wind_700
+      v_component_of_wind_850: /home/melvin_aims_ac_za/data/NGCM/v_component_of_wind_850
+    TFRecords:
+      tfrecords_path: /home/melvin_aims_ac_za/data/tfrecords/
+seed: 42

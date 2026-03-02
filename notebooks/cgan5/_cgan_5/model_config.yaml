@@ -1,0 +1,60 @@
+EVAL:
+  add_postprocessing_noise: true
+  avg_pooling: true
+  max_pooling: true
+  num_batches: 256
+  postprocessing_noise_factor: 1e-3
+architecture: forceconv
+disable_tf32: false
+discriminator:
+  filters_disc: 256
+  learning_rate_disc: 1.0e-05
+  normalisation: null
+downsample: false
+downscaling_factor: 1
+downscaling_steps:
+- 1
+generator:
+  filters_gen: 64
+  latent_variables: 1
+  learning_rate_gen: 1.0e-05
+  noise_channels: 4
+  normalisation: null
+  output_activation: softplus
+gpu_mem_incr: true
+log_folder: /home/melvin_aims_ac_za/logs/cgan
+mode: GAN
+padding: reflect
+problem_type: normal
+train:
+  CL_type: ensmeanMSE
+  batch_size: 2
+  content_loss_weight: 1000.0
+  crop_size: 256
+  ensemble_size: 8
+  img_chunk_width: 256
+  kl_weight: 1.0e-08
+  num_epochs: 5
+  num_samples: 40000
+  rotate: false
+  steps_per_checkpoint: 2000
+  training_range:
+  - '200101'
+  - '201501'
+  training_ratio: 5
+  training_weights:
+  - 0.25
+  - 0.25
+  - 0.25
+  - 0.25
+use_gpu: true
+val:
+  ensemble_size: 8
+  val_range:
+  - '201502'
+  - '202012'
+  val_size: 8
+wandb:
+  debug_project_name: neuralgcm-cgan-test
+  entity: paderborn-university
+  project_name: neuralgcm-cgan-east-africa
