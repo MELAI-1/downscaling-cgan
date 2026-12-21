@@ -1,0 +1,36 @@
+{
+  "title": "HornRain: generative downscaling of NeuralGCM rainfall over the Greater Horn of Africa (AIMS MSc thesis code)",
+  "description": "<p>Code for the AIMS South Africa MSc thesis <em>Tuning foundational AI models for high-resolution rainfall forecasts over the Greater Horn of Africa</em> (2026). A conditional WGAN-GP turns 2.8° NeuralGCM precipitation into an 8-member 0.1° rainfall ensemble, verified against IMERG.</p><p>This repository is a fork of the open-source downscaling-cgan code (Harris et al., 2022; Antonio et al.), whose authors are credited below as rights holders. The thesis contributions are the NeuralGCM-to-IMERG data pipeline for the Greater Horn of Africa, static covariates, training configuration, checkpoint selection and evaluation.</p>",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Fokam Ninyim, Astride Melvin",
+      "affiliation": "African Institute for Mathematical Sciences (AIMS) South Africa; Université du Québec à Chicoutimi (UQAC)"
+    }
+  ],
+  "contributors": [
+    {"name": "Nath, Shruti", "affiliation": "University of Oxford", "type": "Supervisor"},
+    {"name": "Hart, Neil", "affiliation": "University of Oxford", "type": "Supervisor"},
+    {"name": "Mbuvha, Rendani", "affiliation": "University of Manchester", "type": "Supervisor"},
+    {"name": "Leinonen, Jussi", "type": "RightsHolder"},
+    {"name": "Harris, Lucy", "type": "RightsHolder"},
+    {"name": "McRae, Andrew", "type": "RightsHolder"},
+    {"name": "Chantry, Mat", "type": "RightsHolder"},
+    {"name": "Antonio, Bobby", "type": "RightsHolder"}
+  ],
+  "related_identifiers": [
+    {"identifier": "https://github.com/bobbyantonio/downscaling-cgan", "relation": "isDerivedFrom", "resource_type": "software"},
+    {"identifier": "10.1029/2022MS003120", "relation": "references", "resource_type": "publication-article"}
+  ],
+  "keywords": [
+    "precipitation downscaling",
+    "generative adversarial network",
+    "WGAN-GP",
+    "NeuralGCM",
+    "IMERG",
+    "Greater Horn of Africa",
+    "climate AI"
+  ],
+  "version": "1.0.0"
+}
