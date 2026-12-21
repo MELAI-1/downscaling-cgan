@@ -1,3 +1,99 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" alt="HornRain" width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.9-blue" alt="python">
+  <img src="https://img.shields.io/badge/TensorFlow-2.8-orange" alt="tensorflow">
+  <img src="https://img.shields.io/badge/region-Greater%20Horn%20of%20Africa-0284C7" alt="region">
+  <img src="https://img.shields.io/badge/status-MSc%20thesis%20(AIMS%202026)-lightgrey" alt="status">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
+</p>
+
+# HornRain: generative downscaling of NeuralGCM rainfall over the Greater Horn of Africa
+
+**A conditional WGAN-GP that turns 2.8° NeuralGCM precipitation into an 8-member 0.1° rainfall ensemble, verified against IMERG.**
+
+This fork contains the code for my AIMS South Africa MSc thesis *"Tuning foundational AI models for
+high-resolution rainfall forecasts over the Greater Horn of Africa"* (2026), supervised by
+Dr Shruti Nath (Oxford), Dr Neil Hart (Oxford) and Dr Rendani Mbuvha (Manchester).
+
+> **Credit.** The cGAN architecture and training code come from the open-source
+> [`downscaling-cgan`](https://github.com/bobbyantonio/downscaling-cgan) (Harris et al., 2022; Antonio et al.),
+> as taught in Dr Nath's cGAN tutorial. **My contributions:** the NeuralGCM → IMERG data pipeline for the GHA
+> (2001–2020), static covariates (orography, land-sea mask), the training configuration, the multi-metric
+> checkpoint selection and the evaluation (CRPS, RALSD, extremes case study).
+
+<p align="center"><img src="docs/assets/pipeline.png" alt="Pipeline: NeuralGCM predictors and static orography/land-sea mask feed a cWGAN-GP that generates probabilistic 0.1 degree rainfall samples, verified against IMERG with CRPS." width="100%"></p>
+
+## Setup actually used
+
+| Item | Value |
+|---|---|
+| Driver | NeuralGCM AMIP run `v1_precip_stochastic_2_8_deg` (free-running, SST-forced) |
+| Target | IMERG, 0.1° |
+| Generator / critic | residual U-Net (`forceconv`, 64 filters) / PatchGAN (256 filters) |
+| Inputs | interpolated to the fine grid first (`downscaling_factor: 1`); the generator refines |
+| Loss | Wasserstein + gradient penalty (λ = 10) + ensemble-mean MSE content loss (weight 1000) |
+| Ensemble | 8 members (training and validation) |
+| Split | train 2001-01 → 2015-01 · validation 2015-02 → 2020-12 |
+| Optimiser | Adam, lr 1e-5 (G and D), batch 2, 5 epochs |
+| Compute | 1 × NVIDIA L4 (24 GB), ~80 h training, < 30 s inference per field |
+
+Config: [`config/model_config.yaml`](config/model_config.yaml). Checkpoint names count **training samples seen**
+(batch 2), so checkpoint 36k = 18,000 optimiser steps.
+
+## Results (validation 2015–2020)
+
+| Checkpoint | CRPS ↓ | RMSE ↓ | RALSD ↓ | Max bias ↓ |
+|---|---|---|---|---|
+| 20k | 0.0668 | 0.684 | 7.86 | 295.30 |
+| 32k | 0.0619 | 0.570 | 6.09 | 157.76 |
+| **36k** | **0.0579** | **0.439** | **4.81** | **53.64** |
+| 40k | 0.0615 | 0.560 | 6.32 | 148.84 |
+| NeuralGCM baseline | – | 3.91 | 17.11 | – |
+
+<p align="center"><img src="docs/assets/checkpoint_metrics.png" alt="Checkpoint metrics: all four metrics are best at checkpoint 36k; at 40k the maps still look sharp but max bias jumps 2.8 times." width="100%"></p>
+
+**Lesson:** at 40k the samples looked the sharpest by eye, but the max intensity bias was 2.8× higher.
+Checkpoints are therefore selected on a joint panel (CRPS, RMSE, RALSD, bias), never visually.
+
+## Known limitations (read before using the outputs)
+
+<p align="center"><img src="docs/assets/may2018_case_study.png" alt="May 2018: IMERG, NeuralGCM and NeuralGCM+cGAN monthly mean and heavy-rain day counts." width="80%"></p>
+
+1. **Wet bias, wrong placement.** May 2018: too many heavy-rain days over the Congo basin and western Indian
+   Ocean; too dry over the Ethiopian Highlands.
+2. **No mass conservation.** Needs bias correction (quantile mapping / IDR) before feeding a hydrological model.
+3. **Free-running driver.** NeuralGCM AMIP runs are not day-synchronised with observations (pixel correlation
+   ≈ 0.06): use the outputs statistically, not as day-specific forecasts.
+4. **Checkpoint chosen on the validation period.** A truly held-out year is still needed.
+5. **No temporal coherence.** Time steps are generated independently.
+
+## Next steps
+
+- Quantile-mapping / isotonic distributional regression (IDR) post-processing of the ensemble (in progress).
+- Train on initialised (short-lead) forecasts instead of free-running AMIP output.
+- Compression for CPU deployment at national met services ([EC4A, CCAI @ NeurIPS 2026](https://github.com/MELAI-1/ec4a-compressed-aifs)).
+
+## Citation
+
+```bibtex
+@mastersthesis{fokamninyim2026hornrain,
+  author = {Fokam Ninyim, Astride Melvin},
+  title  = {Tuning foundational AI models for high-resolution rainfall forecasts over the Greater Horn of Africa},
+  school = {African Institute for Mathematical Sciences (AIMS) South Africa},
+  year   = {2026}
+}
+```
+
+---
+
+*Original upstream README below.*
+
 # Downscaling conditional Generative Adversarial Network (cGAN)
 
 Code to downscale or postprocess NWP forecasts using a cGAN. Forked from the code at [https://github.com/bobbyantonio/downscaling-cgan].
